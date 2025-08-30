@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Configuration Clean Paste</title>
+    <style>
+        body { font-family: sans-serif; width: 350px; padding: 10px; }
+        h3 { margin-top: 15px; margin-bottom: 5px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        ul { list-style: none; padding: 0; margin-top: 5px; }
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px;
+            border-bottom: 1px solid #eee;
+        }
+        .domain-name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding-right: 10px;
+        }
+        .remove-btn {
+            cursor: pointer;
+            color: red;
+            font-weight: bold;
+            padding: 0 5px;
+            flex-shrink: 0;
+        }
+        form { display: flex; margin-top: 10px; }
+        input { flex-grow: 1; margin-right: 5px; }
+        .container { margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h3>Nettoyer le presse-papiers (sur Copie)</h3>
+        <p style="font-size: 12px; margin: 0; color: #555;">Pour les sites sources (ex: docs.google.com)</p>
+        <form id="copy-form">
+            <input type="text" id="copy-domain" placeholder="domaine.com" required />
+            <button type="submit">Ajouter</button>
+        </form>
+        <ul id="copy-list"></ul>
+    </div>
+
+    <div class="container">
+        <h3>Nettoyer le contenu (sur Collage)</h3>
+        <p style="font-size: 12px; margin: 0; color: #555;">Pour les sites de destination (ex: votre wordpress)</p>
+        <form id="paste-form">
+            <input type="text" id="paste-domain" placeholder="domaine.com" required />
+            <button type="submit">Ajouter</button>
+        </form>
+        <ul id="paste-list"></ul>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
